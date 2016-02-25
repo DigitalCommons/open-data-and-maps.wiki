@@ -7,5 +7,5 @@ The server is located at `data.solidarityeconomics.org`.
 | Path | Description |
 | --------- | ----------- |
 | `/experimental/` | Place for experimentation. Useful for experimenting with URI implementations, where no persistence or reliability us implied |
-| `/sse/id/` | The path to persistent URIs for objects in the Social and Solidarity Economy. |
-| `/sse/doc/` | HTML and RDF/XML documents. URIs will be directed here via 303 redirection and content-negotiation. |
+| `/id/sse/` | The path to persistent URIs for objects in the Social and Solidarity Economy. |
+| `/doc/sse/` | The path to persistent URIs for documents about objects in the Social and Solidarity Economy. |

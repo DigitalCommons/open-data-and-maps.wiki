@@ -27,9 +27,11 @@ There are some reference points as to what is means to be in the Solidarity Econ
 6. Social justice and emancipation
 7. Protection of the environment
 
-But for a data scientist, there is no perfect test that can be applied. We have to rely on subjective opinion. 
+These are great guidelines, but they do not offer a perfect test that can always decide if a initiative is within the Solidarity Economy or not. There will always be grey areas. 
 
-To take on the role of saying who is _in_ and who is _out_ is to be a _Gatekeeper_. Membership organisations are very well equipped for this role because they can dodge the subjective opinion, and provide data that describes their members, and about what it means to be a member. 
+To take on the role of saying who is _in_ and who is _out_ is to be a _Gatekeeper_. Membership organisations are very well equipped for this role because they can dodge the subjective opinion, and provide data that describes their members, and about what it means to be a member. For example, if Co-ops UK publish data about their members, then we can be sure that the data describes co-operatives within the UK.
+
+Apex (umbrella, membership) organisations are in a good position to be Gatekeepers. If we know the provenance of this data, i.e. we know which apex organisation has published it, then we can find out the principles and values that can be expected to be held by its members.
 
 ## Crowd sourcing
 One could also use "crowd-sourced" data - the idea being that if enough people express their subjective opinions, then a consensus will emerge. Experience of this approach taken by review websites is mixed. Whose reviews can be trusted? A trusted source can become untrustworthy simply because it has gained a reputation for trustworthiness, and therefore becomes a target for those with a vested interest in swaying opinion by posting biassed reviews.

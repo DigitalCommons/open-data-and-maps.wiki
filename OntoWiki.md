@@ -69,3 +69,22 @@ With the above set-up, visiting `http://localhost/OntoWiki/index.php` produces a
 
 Is this because the standard Mac OS/X Web Server is using the system PHP, and not `php70` from MacPorts? Maybe. So, now I'm going to use `apache2` from MacPorts, and follow the [Macports/howto/PHP](https://trac.macports.org/wiki/howto/PHP) guide which refers also to the [MacPorts/howto/MAMP]{https://trac.macports.org/wiki/howto/MAMP) guide. 
 
+    $ cd /opt/local/etc/php70/
+    $ sudo cp php.ini-development php.ini
+    $ sudo port install apache2
+    $ sudo port install phpmyadmin
+    $ sudo port install php70-apache2handler
+    $ cd /opt/local/apache2/modules
+    $ sudo /opt/local/apache2/bin/apxs -a -e -n php7 mod_php70.so
+
+Following the [MacPorts/howto/MAMP]{https://trac.macports.org/wiki/howto/MAMP) guide, update `/opt/local/apache2/conf/httpd.conf` to contain:
+
+    DirectoryIndex index.php index.html
+
+and
+
+    # Include PHP configurations
+    Include conf/extra/mod_php70.conf
+
+TODO: include httpd.conf diff here?
+TODO: complete documentation when we get OntoWiki working!

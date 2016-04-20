@@ -4,13 +4,9 @@
 
 One needs to look at both the [OntoWiki installation](https://github.com/AKSW/OntoWiki/wiki/Install-Ontowiki) guide and the [Installation Guide for Mac OS/X](https://github.com/AKSW/OntoWiki/wiki/Installation-Guide-Mac-OSX). The latter is based around the use of HomeBrew, whereas I use MacPorts. This section contains notes relating to the installation using MacPorts.
 
-## Installing OntoWiki
+## Apache and PHP
 
-I installed OntoWiki under the webroot at `/Library/Server/Web/Data/Sites/Default/`
-
-    $ cd /Library/Server/Web/Data/Sites/Default/
-    $ git clone https://github.com/AKSW/OntoWiki.git
-    $ cd OntoWiki
+In order to get control over my web server, I installed Apache from MacPorts, following the [MacPorts Howto MAMP](https://trac.macports.org/wiki/howto/MAMP) guide. Likewise, needing PHP, the [Macports Howto PHP](https://trac.macports.org/wiki/howto/PHP) guide was also followed. I turned off the Mac system Apache that was provided with Mac OS/Server.
 
 The following extra steps are necessary before running 'make install' in the OntoWiki directory. See [composer bug report](https://github.com/composer/composer/issues/4929) for background to some of this.
 
@@ -18,11 +14,44 @@ The following extra steps are necessary before running 'make install' in the Ont
     $ sudo port install php70-iconv
     $ sudo port install php70-openssl
 
-This will also cause the `php70` package to be installed, if not already there. One then needs to get `php70` to be used as the `php` command. Assuming you have MacPorts set to install in the standard place (`/opt/local`):
+This will also cause the `php70` package to be installed.
 
-    $ ln -s /opt/local/bin/php70 /opt/local/bin/php
+    $ cd /opt/local/etc/php70/
+    $ sudo cp php.ini-development php.ini
+    $ sudo port install apache2
+    $ sudo port install phpmyadmin
+    $ sudo port install php70-apache2handler
+    $ cd /opt/local/apache2/modules
+    $ sudo /opt/local/apache2/bin/apxs -a -e -n php7 mod_php70.so
 
-Open question: How to get the local web server to use the correct version of php.
+In order to enable mod_rewrite, required by OntoWiki, the following lines were added (with the other `Directory` declarations) to `/opt/local/apache2/conf/httpd.conf`:
+
+    <Directory "/opt/local/apache2/htdocs/OntoWiki">
+        Options Indexes FollowSymLinks
+        AllowOverride All
+        Order allow,deny
+        Allow from all
+    </Directory>
+
+Open issue: Is `AllowOverride All` an overkill?
+
+Following the [MacPorts/howto/MAMP]{https://trac.macports.org/wiki/howto/MAMP) guide, update `/opt/local/apache2/conf/httpd.conf` to contain:
+
+    DirectoryIndex index.php index.html
+
+and
+
+    # Include PHP configurations
+    Include conf/extra/mod_php70.conf
+
+## Installing OntoWiki
+
+I installed OntoWiki under the webroot of the MacPorts Apcache at `/opt/local/apache2/htdocs'
+
+    $ cd /opt/local/apache2/htdocs
+    $ sudo git clone https://github.com/AKSW/OntoWiki.git
+    $ cd OntoWiki
+    $ sudo make install
 
 ## Installing Virtuoso
 
@@ -77,14 +106,6 @@ Is this because the standard Mac OS/X Web Server is using the system PHP, and no
     $ cd /opt/local/apache2/modules
     $ sudo /opt/local/apache2/bin/apxs -a -e -n php7 mod_php70.so
 
-Following the [MacPorts/howto/MAMP]{https://trac.macports.org/wiki/howto/MAMP) guide, update `/opt/local/apache2/conf/httpd.conf` to contain:
-
-    DirectoryIndex index.php index.html
-
-and
-
-    # Include PHP configurations
-    Include conf/extra/mod_php70.conf
 
 TODO: include httpd.conf diff here?
 TODO: complete documentation when we get OntoWiki working!

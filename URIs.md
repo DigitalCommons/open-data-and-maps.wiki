@@ -3,6 +3,12 @@
 To publish linked open data, we must mint URIs. This page describes the way this is done for the data published by the Institute for Solidarity Economics.
 We will be following the suggestions for [Creating URIs](https://data.gov.uk/resources/uris) made by data.gov.uk.
 
+## Update, April 2016
+
+We've received advice not to follow the 303 redirection method to separate real-world (non-web) things from documents (web) things, and the grounds that it makes things more complicated than necessary, and that it is fragile (e.g. URIs copied from browser locations are always the URI of the thing-on-the-web, and can easily be pasted into places which should be using the URI of the thing-not-on-the-web).
+
+The article [what do uris mean anyway](http://www.jenitennison.com/2011/07/05/what-do-uris-mean-anyway.html) by Jeni Tennison is interesting.
+
 ## Domain
 
 ISE will publish URIs in the domain `data.solidarityeconomics.org`.

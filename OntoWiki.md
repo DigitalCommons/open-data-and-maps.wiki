@@ -1,4 +1,7 @@
 # OntoWiki
+## Documentation
+
+[OntoWiki – An Authoring, Publication and Visualization Interface for the Data Web](http://www.semantic-web-journal.net/system/files/swj490_0.pdf).
 
 ## Installation on Mac OS/X
 

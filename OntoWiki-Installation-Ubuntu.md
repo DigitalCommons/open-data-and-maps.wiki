@@ -7,6 +7,7 @@ The server was from [Elastic Hosts](https://www.elastichosts.co.uk), running Ubu
 
 There are several pages documenting processes for installing OntoWiki on Ubuntu:
 
+  - https://github.com/AKSW/OntoWiki/wiki/Install-Ontowiki
   - https://github.com/AKSW/OntoWiki/wiki/Setup
   - https://github.com/AKSW/OntoWiki/wiki/GetOntoWikiUsers
   - https://github.com/AKSW/OntoWiki/wiki/Ubuntu-Quick-Install-Guide
@@ -26,6 +27,10 @@ Use https://repogen.simplylinux.ch/ to generate a new `sources.list` file, and r
 TODO: add an example of a working sources.list file here, once we have one.
 
 ## Installing PHP
+
+Using https://www.howtoforge.com/tutorial/install-apache-with-php-and-mysql-on-ubuntu-16-04-lamp/ as a guide,
+
+    apt-get install php7.0 libapache2-mod-php7.0
 
 Error! See http://askubuntu.com/questions/822436/errors-installing-php7-0-fpm-on-ubuntu-16-04
 

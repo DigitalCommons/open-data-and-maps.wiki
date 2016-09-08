@@ -5,3 +5,4 @@
 
 See also
   - [OntoWiki Installation Mac OS/X](OntoWiki Installation Mac OS/X)
+  - [OntoWiki Installation Ubuntu](OntoWiki Installation Ubuntu)

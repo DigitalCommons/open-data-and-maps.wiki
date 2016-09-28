@@ -1,7 +1,8 @@
 # Installing OntoWiki on Ubuntu
 
 This page contains notes about installing OntoWiki on a new Ubuntu server.
-The server was from [Elastic Hosts](https://www.elastichosts.co.uk), running Ubuntu 16.04.
+The original test server was from [Elastic Hosts](https://www.elastichosts.co.uk), running Ubuntu 16.04.
+Subsequently, I'm running a server from [Scaleway](https://www.scaleway.com) running Ubuntu 16.04.
 
 ## Documentation
 
@@ -16,17 +17,40 @@ Other pages:
   - https://github.com/AKSW/OntoWiki/wiki/Ubuntu-Quick-Install-Guide
   - https://github.com/AKSW/OntoWiki/wiki/SetupDevelopers
 
-## Create a server on ElasticHosts
+Some of the information there seems to be out of date, and in any case, it is quite scattered. This page is an attempt to bring all of this together in one place, with the simplifying precondition that this only needs to be good enough for one operating system: Ubuntu.
+
+## Create a server
+
+### Create a server on ElasticHosts
 
 You need to choose between a Virtual Machine and a Linux Container (I chose Ubuntu 16.04, as it was the latest LTS release available). I had problems installing PHP on the Linux Container, so opted for a Virtual Server instead. If you don't want the IP address to change, ten you need to buy a static IP address from ElasticHosts.
 
 TODO - suggest settings for processor speed, RAM and storage.
 
+### Create a server on Scaleway
+
+Using a VC1S instance for €2.99 a month.
+
+## Create a non-root user
+
+It's bad to do everything as root! Create a new user (in what follows, I call this user `admin`, but that is not necessary) with sudo access (sudo access based on documentation at https://www.digitalocean.com/community/tutorials/how-to-create-a-sudo-user-on-ubuntu-quickstart):
+
+    # adduser admin
+    # adduser admin sudo
+
+We'll also allow the admin user to see system journal messages (e.g. with `journalctl -xe`):
+
+    # adduser admin systemd-journal
+
+Log in as user `admin`. Everything else will be done from the `admin` account.
+
+    # su - admin
+ 
 ## Configuring package repositories
 
 To ensure that `apt` is set up properly, do this before installing anything:
 
-    # apt-get update
+    sudo apt-get update
 
 ### Setting up other repositories
 
@@ -35,7 +59,7 @@ This should not be necessary, but just in case:
 The server needs to know where to look for packages. This is configured in `/etc/apt/sources.list`. 
 Use https://repogen.simplylinux.ch/ to generate a new `sources.list` file, and replace the old one (saving a copy first!). Then, in order to retrieve the new list of packages:
 
-    # apt-get update
+    sudo apt-get update
 
 ## Sorting out locales
 
@@ -45,24 +69,11 @@ Following the instructions at [perlgeek.de](https://perlgeek.de/en/article/set-u
 
 TODO- try running `locale` before and after the reconfigure to spot the difference.
 
-    # dpkg-reconfigure locales
+    sudo dpkg-reconfigure locales
 
 Then use the up/down arrow keys to select the locales to generate, and press return to generate them.
 The next screen allows you to select a default locale (I used `en_GB.UTF-8 UTF-8`).
 
-## Create a non-root user
-
-TODO - should this section be moved further up, and none of the previous commands be done as root?
-
-It's bad to do everything as root! Create a new user `admin` with sudo access (sudo access based on documentation at https://www.digitalocean.com/community/tutorials/how-to-create-a-sudo-user-on-ubuntu-quickstart):
-
-    # adduser admin
-    # adduser admin sudo
-
-Log in as user `admin`. Everything else will be done from the `admin` account.
-
-    # su - admin
- 
 ## Install system utilities
 
 Later, we'll use git and make to install OntoWiki.
@@ -94,6 +105,10 @@ Apache runs as user `www-data`, group `www-data` (you can verify this with `grep
 
     sudo adduser admin www-data
 
+IMPORTANT! Now log out of the `admin` account, and log back in again in order to gain the group `www-data`. You can verify group membership:
+
+    groups
+
 Change the ownership of the web home files to `www-data` and allow any user in the `www-data` group to write to them:
 
     sudo chown -R www-data: /var/www/html
@@ -119,43 +134,35 @@ Install OntoWiki from GitHub:
     cd OntoWiki
     make deploy
     
-PROBABLY NEED THIS AGAIN?
 Change the ownership of the web home files to `www-data` and allow any user in the `www-data` group to write to them:
 
     sudo chown -R www-data: /var/www/html
     sudo find /var/www/html -type f -exec chmod 664 {} + -o -type d -exec chmod 775 {} +
 
-Configure Apache to cope properly with the OntoWiki directory under web root:
+Save a copy of the Apache config file before making changes to it:
 
     sudo cp /etc/apache2/apache2.conf /etc/apache2/apache2.conf.orig
+
+TODO - see if this Directory directive is necessary:
 
 Then add the following to `/etc/apache2/apache2.conf`:
 (ACTUALLY I THINK THIS BUGGERS THINGS UP!!) Needs testing again.
 
-    <Directory /var/www/html//OntoWiki>
+    <Directory /var/www/html/OntoWiki>
         Options Indexes FollowSymLinks
         AllowOverride All
         Order allow,deny
         Allow from all
     </Directory>
 
-TODO - work out if we need to set up ServerName in `apache2.conf` (at bottom of file, according to https://www.digitalocean.com/community/tutorials/how-to-install-linux-apache-mysql-php-lamp-stack-on-ubuntu-16-04). This certainly stops the erro messages you get when starting/stopping apache, but is it necessary for a disc image?
 
-    ServerName  5.152.176.169
+Add the following to the bottom of the file `/etc/apache2/apache2.conf`, substituting the IP address of your server:
+
+    ServerName  192.168.1.100
 
 Check that you have made no errors:
 
     sudo apache2ctl configtest
-
-TODO - mention changing config.ini to hold the virtuoso password:
-
-    matt@ubuntu:/var/www/html/OntoWiki$ diff config.ini.dist config.ini
-    39c39
-    < store.virtuoso.password    = "dba"
-    ---
-    > store.virtuoso.password    = "admin"
-
-Perhaps it makes more sense to install OntoWiki after Virtuoso so that the virtuoso users have been set up already. In any case we need to mention that "admin" is the password for the virtuoso dba account.
 
 ## Install Virtuoso
 
@@ -168,18 +175,26 @@ This leads to the following message:
 	If you leave this blank, the daemon will be disabled unless a non-default password already exists.
 	Password for DBA and DAV users: 
 
-NB pwd = admin
+IMPORTANT! I have had problems using passwords with punctuation characters like `%` and `$`. You will get an error message during the installation to notify you of these. You will need to configure OntoWiki with this Virtuoso dba password.
 
+### Configure OntoWiki to use Virtuoso
+
+Create the OntoWiki config file from the supplied with the distribution:
+
+    cp /var/www/html/OntoWiki/config.ini.dist /var/www/html/OntoWiki/config.ini
+
+Edit `/var/www/html/OntoWiki/config.ini` specifying the virtuoso dba user password (set when you installed virtuoso):
+
+    store.virtuoso.password    = "yourpassword"
+    
 ### Configure Virtuoso
 
-According to https://github.com/AKSW/OntoWiki/wiki/Install-Ontowiki, there should be a file `/var/lib/virtuoso-opensource-6.1/db/virtuoso.ini`, but it does not exist. We'll pass on this for now, and return if we have problems.
+TODO - sort out what is actually need here. Currently I have done none of this, and things seem to work.
 
-In fact, the file exists at `/etc/virtuoso-opensource-6.1/virtuoso.ini`. So, perhaps we need to edit this in order to [copied fron Install OntoWiki]: 
-
-Find the option "DirsAllowed", it is a comma-separated list of dirs from which Virtuoso is allowed to open files. Add your PHP's temp directory (usually /tmp) and your OntoWiki directory under your webroot.
-
-I have tried doing this, but it has not fixed my current problem (Can't log in as SuperAdmin, can log in as Admin, but then can't add password property.) 
-
+According to https://github.com/AKSW/OntoWiki/wiki/Install-Ontowiki, there should be a file `/var/lib/virtuoso-opensource-6.1/db/virtuoso.ini`, 
+where we //Find the option "DirsAllowed", it is a comma-separated list of dirs from which Virtuoso is allowed to open files. Add your PHP's temp directory (usually /tmp) and your OntoWiki directory under your webroot.//
+, but that file does not exist. 
+In fact, the file exists at `/etc/virtuoso-opensource-6.1/virtuoso.ini`. 
 TODO -see what happens if we don't set DirsAllowed like this.
 
 The docs (https://github.com/AKSW/OntoWiki/wiki/Install-Ontowiki) also say the we need to create a dir `sudo mkdir /var/lib/virtuoso-opensource-6.1/ontowiki`, but since there's no virtuoso.ini to put into it, I'm not sure that's correct. having made this dir, it remains empty after running OntoWiki, although perhaps it is needed for when we start adding real linked data - needs testing.
@@ -203,12 +218,7 @@ Save copies of the config files:
     sudo cp /etc/odbc.ini /etc/odbc.ini.orig
     sudo cp /etc/odbcinst.ini /etc/odbcinst.ini.orig
 
-Edit the config files:
-
-    sudo vi /etc/odbc.ini
-	sudo vi /etc/odbcinst.ini
-
-They should now look like this:
+Edit the config files: `/etc/odbc.ini` and `/etc/odbcinst.ini` so that they look like this:
 
 	$ cat /etc/odbcinst.ini
 	[virtuoso-odbc]
@@ -231,4 +241,9 @@ They should now look like this:
 
 Visit http://192.168.1.100/OntoWiki with your browser. You should see a place to log in to OntoWiki.
 
-Contrary to the documentation at https://github.com/AKSW/OntoWiki/wiki/Getting-Started-Users, t does not seem possible to log in to the SuperAdmin account. Instead, login as Admin, but leave the password field empty. You can then set a password and email address by using the top-level menu `User/Preferences`
+Contrary to the documentation at https://github.com/AKSW/OntoWiki/wiki/Getting-Started-Users, it does not seem possible to log in to the SuperAdmin account. Instead, login as Admin, but leave the password field empty. 
+
+Note: when I do this, I get an error message, but going back in the browser leads me to OntoWiki, logged in as Admin.
+
+You can then set a password and email address by using the top-level menu `User/Preferences`. IMPORTANT: you need to check the box that says "Change password".
+

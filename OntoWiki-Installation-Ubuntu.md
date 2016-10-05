@@ -38,6 +38,8 @@ It's bad to do everything as root! Create a new user (in what follows, I call th
     # adduser admin
     # adduser admin sudo
 
+Note  - a better approach for setting up the `admin` user may be to follow the instructions [here](https://www.thefanclub.co.za/how-to/how-secure-ubuntu-1604-lts-server-part-1-basics) to "Protect su by limiting access only to admin group".
+
 We'll also allow the admin user to see system journal messages (e.g. with `journalctl -xe`):
 
     # adduser admin systemd-journal
@@ -80,15 +82,36 @@ Later, we'll use git and make to install OntoWiki.
 
     sudo apt-get install git make
 
-## Set up firewall
+## Harden the server
 
-TODO.
+This is optional, but recommended. I found that my server was under attack with people attempting to crack the root password almost as soon as the server was up. You can see this kind of attack by viewing system logs:
 
-| port | what? |
-| ----:| ----- |
-| 80 | HTTP |
-| 8890 | Virtuoso conductor |
-| 22 | SSH |
+    journalctl -xe
+
+It's up to you how much you do. This looks like a good starting point:
+
+https://www.thefanclub.co.za/how-to/how-secure-ubuntu-1604-lts-server-part-1-basics 
+
+Some of these hardening activities can only be done after Apache and PHP have been installed.
+
+### Firewall
+
+Install the Uncomplicated Firewall, [`ufw`](https://help.ubuntu.com/community/UFW).
+Allow access via ports for ssh and http, and the following too:
+
+| Port        | Use          |
+| ------------- | ------------- |
+| 8890 | Virtuoso conductor (admin interface to Virtuoso triple store) | 
+
+
+
+    sudo apt-get install ufw
+    sudo ufw allow ssh
+	sudo ufw allow http
+	sudo ufw allow 8890
+	sudo ufw enable
+	sudo ufw status verbose
+
 
 ## Install Apache and PHP
 
@@ -204,12 +227,33 @@ The docs (https://github.com/AKSW/OntoWiki/wiki/Install-Ontowiki) also say the w
     sudo service virtuoso-opensource-6.1 restart
     sudo apache2ctl restart
 
-See if the conductor, the web-based management tool for Virtuoso, is running. 
-Visit http://5.152.176.169:8890/conductor/.
-
 When I tried this, the virtuoso restart failed to start it, so I had to follow up with 
 
     sudo service virtuoso-opensource-6.1 start
+
+The following tests assume that you are using Virtuoso's default serverport. 
+You can verify the port number used by examining `/etc/virtuoso-opensource-6.1/virtuoso.ini`, looking for
+
+	[HTTPServer]
+	ServerPort                  = 8890
+
+Note: this is the `ServerPort` in the `[HTTPServer]` section of the file - `ServerPort` appears elsewhere too - make sure you get the right one.
+
+See if the conductor, the web-based management tool for Virtuoso, is running. 
+Visit http://192.168.1.100:8890/conductor/ (substitute 192.168.1.100 with your server's IP address).
+
+Test the following SPARQL query (list all the named graphs)...
+
+	SELECT distinct ?graph WHERE { 
+	  GRAPH ?graph { 
+		?s ?p ?o
+	  }
+	}
+
+... over HTTP, by visiting the following in your browser (substitute 192.168.1.100 with your server's IP address):
+
+	http://192.168.1.100:8890/sparql?default-graph-uri=&query=SELECT+distinct+%3Fgraph+WHERE+%7B+%0D%0A%0D%0A++GRAPH+%3Fgraph+%7B+%0D%0A++++%3Fs+%3Fp+%3Fo%0D%0A++%7D%0D%0A%7D%0D%0A+%0D%0A&format=text%2Fhtml&timeout=0&debug=on
+
 
 ## Configure ODBC
 

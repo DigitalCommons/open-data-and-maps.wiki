@@ -56,6 +56,8 @@ Can we use the [`SERVICE` feature of SPARQL 1.1](https://jena.apache.org/documen
 
 The problem with using SERVICE is that we still need to cache data both for performance, and possibly to prevent abuse of the OS SPARQL endpoint.
 
+There are some examples of federated SPARQL queries on the [public-lod mail archive](https://lists.w3.org/Archives/Public/public-lod/2016Dec/0009.html).
+
 ## Alternative 2: Load lat/long data from os postcodeunit into our OntoWiki
 
 Note that the function `map_app_json` in `generate-triples.rb` already performs a `RDF::Query` on the postcodeunit, and caches the result in `os_postcode_cache.json`. So we have in JSON the data needed to create RDF triples of the form

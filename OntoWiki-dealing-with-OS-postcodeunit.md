@@ -52,7 +52,10 @@ Result:
 ```
 
 ### Federated queries
-Can we use the [`SERVICE` feature of SPARQL 1.1](https://jena.apache.org/documentation/query/service.html)?
+
+See 
+  - [SPARQL 1.1 Federated Query - W3C Recommendation](https://www.w3.org/TR/sparql11-federated-query/).
+  - [Apache docs: `SERVICE` feature of SPARQL 1.1](https://jena.apache.org/documentation/query/service.html)?
 
 The problem with using SERVICE is that we still need to cache data both for performance, and possibly to prevent abuse of the OS SPARQL endpoint.
 

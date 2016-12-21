@@ -2,6 +2,9 @@
 
 There are some alternative approaches. At the time of writing, we are creating triples to load into OntoWiki (Alternative 2, below).
 
+## Reference docs
+  - [Spatial Data on the Web Best Practices](https://www.w3.org/TR/sdw-bp/)
+
 ## Alternative 1: Get lat/long for os postcodeunit via OS SPARQL endpoint
 
 Note that OS has a SPARQL endpoint at http://data.ordnancesurvey.co.uk/datasets/os-linked-data/explorer/sparql

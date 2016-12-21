@@ -4,6 +4,7 @@ There are some alternative approaches. At the time of writing, we are creating t
 
 ## Reference docs
   - [Spatial Data on the Web Best Practices](https://www.w3.org/TR/sdw-bp/)
+  - [W3C Semantic Web Interest Group](https://www.w3.org/2003/01/geo/)
 
 ## Alternative 1: Get lat/long for os postcodeunit via OS SPARQL endpoint
 

@@ -4,7 +4,7 @@ There are some alternative approaches. At the time of writing, we are creating t
 
 ## Reference docs
   - [Spatial Data on the Web Best Practices](https://www.w3.org/TR/sdw-bp/)
-  - [W3C Semantic Web Interest Group](https://www.w3.org/2003/01/geo/)
+  - [W3C Semantic Web Interest Group: GEO](https://www.w3.org/2003/01/geo/)
   - [Ordnance Survey Postcode Ontology](http://data.ordnancesurvey.co.uk/ontology/postcode/)
   - [Ordnance Survey Spatial Relations Ontology](http://data.ordnancesurvey.co.uk/ontology/spatialrelations/)
   - [Postcodeunit example SO16 0AS](http://data.ordnancesurvey.co.uk/doc/postcodeunit/SO160AS)

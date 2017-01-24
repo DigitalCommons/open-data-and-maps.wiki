@@ -224,6 +224,18 @@ TODO -see what happens if we don't set DirsAllowed like this.
 
 The docs (https://github.com/AKSW/OntoWiki/wiki/Install-Ontowiki) also say the we need to create a dir `sudo mkdir /var/lib/virtuoso-opensource-6.1/ontowiki`, but since there's no virtuoso.ini to put into it, I'm not sure that's correct. having made this dir, it remains empty after running OntoWiki, although perhaps it is needed for when we start adding real linked data - needs testing.
 
+### Configure Virtuoso for big SPARQL queries
+
+We are currently creating a dataset from the Co-ops UK data that has over 13,000 SSEInitiatives.
+We want to get these into our map-app using one SPARQL query (there may be better ways to do this). So, the following update has been made to `/etc/virtuoso-opensource-6.1/virtuoso.ini`
+```
+; Increased ResultSetMaxRows to accommodate query made by map-app for 
+; all SSEInitiatives in co-ops UK dataset. Matt Wallis.
+;ResultSetMaxRows           = 10000
+ResultSetMaxRows           = 15000
+```
+Virtuoso needs to be restarted for this change to take effect.
+
 ### Configure Virtuoso for Bulk Data Loading
 
 See [Virtuoso docs on Bluk RDF loading](https://virtuoso.openlinksw.com/dataspace/doc/dav/wiki/Main/VirtBulkRDFLoader)

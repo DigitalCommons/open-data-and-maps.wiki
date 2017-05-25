@@ -23,6 +23,8 @@ Some of the information there seems to be out of date, and in any case, it is qu
 
 ### Create a server on ElasticHosts
 
+UPDATE: We have dropped using ElasticHosts in favour of Scaleway.
+
 You need to choose between a Virtual Machine and a Linux Container (I chose Ubuntu 16.04, as it was the latest LTS release available). I had problems installing PHP on the Linux Container, so opted for a Virtual Server instead. If you don't want the IP address to change, ten you need to buy a static IP address from ElasticHosts.
 
 TODO - suggest settings for processor speed, RAM and storage.
@@ -223,6 +225,35 @@ In fact, the file exists at `/etc/virtuoso-opensource-6.1/virtuoso.ini`.
 TODO -see what happens if we don't set DirsAllowed like this.
 
 The docs (https://github.com/AKSW/OntoWiki/wiki/Install-Ontowiki) also say the we need to create a dir `sudo mkdir /var/lib/virtuoso-opensource-6.1/ontowiki`, but since there's no virtuoso.ini to put into it, I'm not sure that's correct. having made this dir, it remains empty after running OntoWiki, although perhaps it is needed for when we start adding real linked data - needs testing.
+
+### Configure Virtuoso for big SPARQL queries
+
+We are currently creating a dataset from the Co-ops UK data that has over 13,000 SSEInitiatives.
+We want to get these into our map-app using one SPARQL query (there may be better ways to do this). So, the following update has been made to `/etc/virtuoso-opensource-6.1/virtuoso.ini`
+```
+; Increased ResultSetMaxRows to accommodate query made by map-app for 
+; all SSEInitiatives in co-ops UK dataset. Matt Wallis.
+;ResultSetMaxRows           = 10000
+ResultSetMaxRows           = 15000
+```
+Virtuoso needs to be restarted for this change to take effect.
+
+### Configure Virtuoso for Bulk Data Loading
+
+See [Virtuoso docs on Bluk RDF loading](https://virtuoso.openlinksw.com/dataspace/doc/dav/wiki/Main/VirtBulkRDFLoader)
+
+Create a directory for Bulk Data loading, and configure `virtuoso.ini` to use it:
+```
+admin@ise-0:~$ pwd
+/home/admin
+admin@ise-0:~$ mkdir -p Virtuoso/BulkLoading/Data
+admin@ise-0:~$ sudo vim /etc/virtuoso-opensource-6.1/virtuoso.ini
+[sudo] password for admin: 
+admin@ise-0:~$ grep DirsAllowed /etc/virtuoso-opensource-6.1/virtuoso.ini
+DirsAllowed              = ., /usr/share/virtuoso-opensource-6.1/vad, /home/admin/Virtuoso/BulkLoading/Data
+admin@ise-0:~$ sudo service virtuoso-opensource-6.1 stop
+admin@ise-0:~$ sudo service virtuoso-opensource-6.1 start
+```
 
 ### Test Virtuoso
 

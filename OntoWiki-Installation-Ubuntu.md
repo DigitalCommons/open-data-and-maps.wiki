@@ -99,19 +99,19 @@ Some of these hardening activities can only be done after Apache and PHP have be
 Install the Uncomplicated Firewall, [`ufw`](https://help.ubuntu.com/community/UFW).
 Allow access via ports for ssh and http, and the following too:
 
-| Port        | Use          |
-| ------------- | ------------- |
-| 8890 | Virtuoso conductor (admin interface to Virtuoso triple store) | 
+| Port | Use          |
+| ---- | ------------ |
+| 8890 | Virtuoso ServerPort (e.g. for conductor and sparql) |
 
 
-
-    sudo apt-get install ufw
-    sudo ufw allow ssh
-	sudo ufw allow http
-	sudo ufw allow 8890
-	sudo ufw enable
-	sudo ufw status verbose
-
+```
+sudo apt-get install ufw
+sudo ufw allow ssh
+sudo ufw allow http
+sudo ufw allow 8890
+sudo ufw enable
+sudo ufw status verbose
+```
 
 ## Install Apache and PHP
 
@@ -134,8 +134,10 @@ IMPORTANT! Now log out of the `admin` account, and log back in again in order to
 
 Change the ownership of the web home files to `www-data` and allow any user in the `www-data` group to write to them:
 
-    sudo chown -R www-data: /var/www/html
-    sudo find /var/www/html -type f -exec chmod 664 {} + -o -type d -exec chmod 775 {} +
+``` shell
+sudo chown -R www-data: /var/www/html
+sudo find /var/www/html -type f -exec chmod 664 {} + -o -type d -exec chmod 775 {} +
+```
 
 ### Test Apache
 

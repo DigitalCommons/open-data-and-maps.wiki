@@ -8,6 +8,16 @@ We want software and processes that can achieve the following:
 - Expand the use of ESSGLOBAL (and other vocabs, as needed) beyond the very basic use to which it was put for the co-ops-uk 2016 dataset.
 - Publish co-ops-uk 2017 and 2018 data sets
 
+## Co-ops UK data
+
+Steps:
+- Decide on URIs for 2017 data
+- Create LOD using these URIs
+- Deploy LOD so that it is dereferencable
+- Deploy LOD to triplestore with SPARQL endpoint
+- Display 2017 data on a map-app
+- Enhance LOD to incorporate new predicates (i.e. new data 'fields')
+
 ## map-app
 Outline requirements for the map-app:
 - Ability to load data from more than one dataset

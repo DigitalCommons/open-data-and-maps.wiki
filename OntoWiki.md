@@ -5,6 +5,6 @@
 
 See also
   - [OntoWiki Installation Mac OS/X](OntoWiki-Installation-Mac-OS-X)
-  - [OntoWiki Installation Ubuntu](OntoWiki Installation Ubuntu)
+  - [OntoWiki Installation Ubuntu](OntoWiki-Installation-Ubuntu)
   - [Ontokiki loading co-ops UK data](OntoWiki---loading-co-ops-UK-data)
 

@@ -1,3 +1,5 @@
+- [Home](Home)
+
 ## 2018 work
 
 - [map-app reuse guide](map-app-reuse-guide)
@@ -7,4 +9,5 @@
 
 - [OntoWiki](OntoWiki)
 - [Ruby RDF library](Ruby-RDF.rb)
+- [w3id.org](w3id.org)
 - [Purl.org](Purl.org)

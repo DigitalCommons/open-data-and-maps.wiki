@@ -1,2 +1,3 @@
 [Home](Home)
-[test](wiki/Subdir/test)
+[test](Subdir/test)
+[test2](test2)

@@ -1,3 +1,3 @@
-[Home](Home)
-[test](Subdir/test)
-[test2](test2)
+- [Home](Home)
+- [test](test)
+- [test2](test2)

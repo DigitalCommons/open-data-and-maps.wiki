@@ -1,5 +1,9 @@
 ## Installation on Mac OS/X
 
+**WARNING**: These notes refer to work that was dropped before it was completed. So, the notes do not take one to a working Ontowiki installation on Mac OS/X. Instead, the preferred (and working) solution was to install [OntoWiki on Ubuntu](OntoWiki-Installation-Ubuntu).
+
+## Original Notes - mostly for historical interest
+
 These notes refer to Mac OS/X 10.10.
 
 One needs to look at both the [OntoWiki installation](https://github.com/AKSW/OntoWiki/wiki/Install-Ontowiki) guide and the [Installation Guide for Mac OS/X](https://github.com/AKSW/OntoWiki/wiki/Installation-Guide-Mac-OSX). The latter is based around the use of HomeBrew, whereas I use MacPorts. This section contains notes relating to the installation using MacPorts.

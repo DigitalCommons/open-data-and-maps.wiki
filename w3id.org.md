@@ -28,7 +28,10 @@ See [Apache docs on AllowOverride](https://httpd.apache.org/docs/2.4/mod/core.ht
 
 ### SSL must be enabled
 
+We have a LetsEncrypt certificate. Its status can be reviewed here: https://www.ssllabs.com/ssltest/analyze.html?d=w3id.solidarityeconomy.coop&latest
+
 w3id.org uses https.
 Details to follow...
 [how-to-secure-apache-with-let-s-encrypt-on-ubuntu-16-04](https://www.digitalocean.com/community/tutorials/how-to-secure-apache-with-let-s-encrypt-on-ubuntu-16-04).
+
   

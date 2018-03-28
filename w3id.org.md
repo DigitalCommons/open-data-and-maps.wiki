@@ -5,12 +5,26 @@ Similar to Purl.org, [w3id.org](https://w3id.org/) provided permanent identifier
 https://w3id.org/coops-uk/2017/R001234
 ```
 and configure w3id.org to redirect this URI to a web server under our control. 
-This is done by modifying the [w3id.org git repo](https://github.com/perma-id/w3id.org).
+This is done by modifying the [w3id.org git repo](https://github.com/perma-id/w3id.org). 
+We have a [copy of w3id.org](https://github.com/SolidarityEconomyAssociation/w3id.org).
 
 ## Testing our changes to w3id.org
 
-The first step is to clone our fork of the repository to an Apache web server under our control.
-We need to ensure that this Apache instance is configured correctly:
+The first step is to fork [the w3id.org repository](https://github.com/perma-id/w3id.org), and serve a clone of our fork on an Apache web server under our control.
+This test environment has been set up at https://w3id.solidarityeconomy.coop, currently running on our scaleway server. A virtual host has been set up in Apache for this subdomain, with the following site enabled:
+```
+matt@ise-0:/etc/apache2/sites-enabled$ ls w3id.solidarityeconomy.coop*
+w3id.solidarityeconomy.coop.conf -> ../sites-available/w3id.solidarityeconomy.coop.conf
+w3id.solidarityeconomy.coop-le-ssl.conf -> ../sites-available/w3id.solidarityeconomy.coop-le-ssl.conf
+```
+`le-ssl` refers to the SSL-enabled site on port 443 with a LetsEncrypt certificate.
+
+These config files are the best place to look for the details of what has been set up.
+
+
+***
+
+The following notes were made during the process of setting up this test site for `w3id.org`:
 
 ### Apache must have `mod-rewrite` enabled:
 ```

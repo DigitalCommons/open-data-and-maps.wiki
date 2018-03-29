@@ -8,6 +8,22 @@ and configure w3id.org to redirect this URI to a web server under our control.
 This is done by modifying the [w3id.org git repo](https://github.com/perma-id/w3id.org). 
 We have a [copy of w3id.org](https://github.com/SolidarityEconomyAssociation/w3id.org).
 
+## Tracking upstream changes
+
+Follow the GitHub documentation:
+- [Configuring a remote for a fork](https://help.github.com/articles/configuring-a-remote-for-a-fork/)
+- [Syncing a fork](https://help.github.com/articles/syncing-a-fork/)
+
+We needed to do this once:
+```
+$ git remote add upstream https://github.com/perma-id/w3id.org
+```
+and this each time we want to pull in changes from upstream:
+```
+$ git fetch upstream
+$ git merge upstream/master
+```
+
 ## Testing our changes to w3id.org
 
 The first step is to fork [the w3id.org repository](https://github.com/perma-id/w3id.org), and serve a clone of our fork on an Apache web server under our control.

@@ -1,6 +1,6 @@
 # Loading co-ops uk data into OntoWiki
 
-This information is obsolete. We now load data directly into Virtuoso. Fort example:
+UPDATE: We now load data directly into Virtuoso. For example:
 ```
 bombyx:~/SEA/open-data-and-maps/data/co-ops-uk/2017-06$ make edition=final triplestore
 ```

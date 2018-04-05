@@ -4,8 +4,84 @@
 
 There's plenty of documentation at the above link. 
 
+## Setting up encryption for a new VirtualHost
 
-However, there's a problem:
+Define the VirtualHost in Apache:
+```
+matt@ise-0:/etc/apache2/sites-available$ cat maps.solidarityeconomy.coop.conf 
+<VirtualHost *:80>
+ServerName maps.solidarityeconomy.coop
+DocumentRoot "/var/www/html/maps"
+<Directory "/var/www/html/maps">
+Options +FollowSymLinks +Indexes
+AllowOverride All
+</Directory>
+</VirtualHost>
+```
+Ensure the root directory exists:
+```
+matt@ise-0:/etc/apache2/sites-available$ ls -ld /var/www/html/maps/
+drwxrwxr-x 3 admin admin 4096 Apr  5 12:36 /var/www/html/maps/
+```
+Check the apache config:
+```
+matt@ise-0:/etc/apache2/sites-available$ sudo apachectl configtest
+Syntax OK
+```
+Enable the new site:
+```
+matt@ise-0:/etc/apache2/sites-available$ sudo a2ensite maps.solidarityeconomy.coop
+Enabling site maps.solidarityeconomy.coop.
+To activate the new configuration, you need to run:
+  service apache2 reload
+matt@ise-0:/etc/apache2/sites-available$ sudo service apache2 reload
+```
+Create the Let's Encrypt certificates:
+```
+matt@ise-0:/etc/apache2/sites-available$ sudo certbot -d maps.solidarityeconomy.coop
+Saving debug log to /var/log/letsencrypt/letsencrypt.log
+Plugins selected: Authenticator apache, Installer apache
+Cert not yet due for renewal
+
+You have an existing certificate that has exactly the same domains or certificate name you requested and isn't close to expiry.
+(ref: /etc/letsencrypt/renewal/maps.solidarityeconomy.coop.conf)
+
+What would you like to do?
+-------------------------------------------------------------------------------
+1: Attempt to reinstall this existing certificate
+2: Renew & replace the cert (limit ~5 per 7 days)
+-------------------------------------------------------------------------------
+Select the appropriate number [1-2] then [enter] (press 'c' to cancel): 1
+Keeping the existing certificate
+Created an SSL vhost at /etc/apache2/sites-available/maps.solidarityeconomy.coop-le-ssl.conf
+Deploying Certificate to VirtualHost /etc/apache2/sites-available/maps.solidarityeconomy.coop-le-ssl.conf
+Enabling available site: /etc/apache2/sites-available/maps.solidarityeconomy.coop-le-ssl.conf
+
+Please choose whether or not to redirect HTTP traffic to HTTPS, removing HTTP access.
+-------------------------------------------------------------------------------
+1: No redirect - Make no further changes to the webserver configuration.
+2: Redirect - Make all requests redirect to secure HTTPS access. Choose this for
+new sites, or if you're confident your site works on HTTPS. You can undo this
+change by editing your web server's configuration.
+-------------------------------------------------------------------------------
+Select the appropriate number [1-2] then [enter] (press 'c' to cancel): 2
+Redirecting vhost in /etc/apache2/sites-enabled/maps.solidarityeconomy.coop.conf to ssl vhost in /etc/apache2/sites-available/maps.solidarityeconomy.coop-le-ssl.conf
+
+-------------------------------------------------------------------------------
+Congratulations! You have successfully enabled
+https://maps.solidarityeconomy.coop
+
+You should test your configuration at:
+https://www.ssllabs.com/ssltest/analyze.html?d=maps.solidarityeconomy.coop
+-------------------------------------------------------------------------------
+```
+Note, in the above, there was an existing certificate due to earlier testing. 
+You may not see this.
+
+## Trouble shooting
+
+Are you seeing this?
+
 ```
 $ sudo certbot -d data1.solidarityeconomy.coop
 Saving debug log to /var/log/letsencrypt/letsencrypt.log
@@ -24,41 +100,4 @@ $ sudo apt-get dist-upgrade
 ...
 $ certbot --version
 certbot 0.22.2 
-```
-$ sudo certbot -d data1.solidarityeconomy.coop
-Saving debug log to /var/log/letsencrypt/letsencrypt.log
-Plugins selected: Authenticator apache, Installer apache
-Cert not yet due for renewal
-
-You have an existing certificate that has exactly the same domains or certificate name you requested and isn't close to expiry.
-(ref: /etc/letsencrypt/renewal/data1.solidarityeconomy.coop.conf)
-
-What would you like to do?
--------------------------------------------------------------------------------
-1: Attempt to reinstall this existing certificate
-2: Renew & replace the cert (limit ~5 per 7 days)
--------------------------------------------------------------------------------
-Select the appropriate number [1-2] then [enter] (press 'c' to cancel): 1
-Keeping the existing certificate
-Created an SSL vhost at /etc/apache2/sites-available/data1.solidarityeconomy.coop-le-ssl.conf
-Deploying Certificate to VirtualHost /etc/apache2/sites-available/data1.solidarityeconomy.coop-le-ssl.conf
-Enabling available site: /etc/apache2/sites-available/data1.solidarityeconomy.coop-le-ssl.conf
-
-Please choose whether or not to redirect HTTP traffic to HTTPS, removing HTTP access.
--------------------------------------------------------------------------------
-1: No redirect - Make no further changes to the webserver configuration.
-2: Redirect - Make all requests redirect to secure HTTPS access. Choose this for
-new sites, or if you're confident your site works on HTTPS. You can undo this
-change by editing your web server's configuration.
--------------------------------------------------------------------------------
-Select the appropriate number [1-2] then [enter] (press 'c' to cancel): 2
-Redirecting vhost in /etc/apache2/sites-enabled/data1.solidarityeconomy.coop.conf to ssl vhost in /etc/apache2/sites-available/data1.solidarityeconomy.coop-le-ssl.conf
-
--------------------------------------------------------------------------------
-Congratulations! You have successfully enabled
-https://data1.solidarityeconomy.coop
-
-You should test your configuration at:
-https://www.ssllabs.com/ssltest/analyze.html?d=data1.solidarityeconomy.coop
--------------------------------------------------------------------------------
 ```

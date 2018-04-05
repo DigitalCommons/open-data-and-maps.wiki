@@ -1,5 +1,15 @@
 # Loading co-ops uk data into OntoWiki
 
+This information is obsolete. We now load data directly into Virtuoso. Fort example:
+```
+bombyx:~/SEA/open-data-and-maps/data/co-ops-uk/2017-06$ make edition=final triplestore
+```
+
+
+***
+OBSOLETE:
+
+
 This section describes how to load the co-ops uk dataset into OntoWiki.
 
 1. Within OntoWiki, click `Knowledge Bases/Edit/Create Knowledge Base`.

@@ -27,7 +27,32 @@ $ git merge upstream/master
 ## Testing our changes to w3id.org
 
 The first step is to fork [the w3id.org repository](https://github.com/perma-id/w3id.org), and serve a clone of our fork on an Apache web server under our control.
-This test environment has been set up at https://w3id.solidarityeconomy.coop, currently running on our scaleway server. A virtual host has been set up in Apache for this subdomain, with the following site enabled:
+This test environment has been set up at https://w3id.solidarityeconomy.coop, currently running on our scaleway server. See details of Apache Config, below.
+
+### Making a change
+
+Always work on a branch when making a change to w3id.org. These commands are issued in the directory where we have a clone of our fork (e.g. on our Scaleway server)
+```
+$ git checkout -b my-branch
+```
+Now make changes. Test them. Commit them.
+
+To create a pull request, we need to push the changes made under `my-branch` to GitHub:
+```
+$ git push --set-upstream origin my-branch
+```
+We can now create the pull request on GitHub - to the w3.id master, from our fork, `my-branch` repo.
+
+Once the Pull Request has been merged onto master, we can delete `my-branch`, and get the lastest version of master:
+```
+$ git branch -d my-branch
+$ git checkout master
+$ git fetch upstream
+$ git merge upstream/master
+```
+## Apache Config
+
+A virtual host has been set up in Apache for this subdomain, with the following site enabled:
 ```
 matt@ise-0:/etc/apache2/sites-enabled$ ls w3id.solidarityeconomy.coop*
 w3id.solidarityeconomy.coop.conf -> ../sites-available/w3id.solidarityeconomy.coop.conf

@@ -1,4 +1,8 @@
 # Experimenting with Co-ops UK dataset 2015
+This page is now obsolete.
+
+***
+
 
 The Co-ops UK open dataset is being used to experiment with the creation of linked open data. A copy of the data is stored in this repository, together with some tools to convert it into Linked Open Data, and to deploy that data to a web server.
 

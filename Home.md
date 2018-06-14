@@ -1,5 +1,7 @@
 Welcome to the open-data-and-maps wiki!
 
+_Note: GitHub wiki is quite a clunky space for docs. It is very difficult to structure it well in the sense that everything really needs to be in one directory. So, as of June 2018, we're experimenting with putting markdown documents into the code repository. Note that (relative links work[(https://help.github.com/articles/about-readmes/#relative-links-and-image-paths-in-readme-files), so it's reasonable for creating a wiki-like network of linked pages_
+
 ## 2018 work
 This section provides an overview of wiki pages that are relevant to the 2018 work.
 

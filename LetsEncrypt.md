@@ -6,6 +6,8 @@ There's plenty of documentation at the above link.
 
 ## Setting up encryption for a new VirtualHost
 
+The following uses `maps.solidarityeconomy.coop` as an example.
+
 Configure the subdomain in DNS:
 
 The way we do this is to edit the [DNS zonefile at git.coop](https://git.coop/dns/solidarityeconomy/zonefiles) (that link won't work for you if you don'e have permission!). For example, the record for the subdomain `maps.solidarityeconomy.coop` looks like this:

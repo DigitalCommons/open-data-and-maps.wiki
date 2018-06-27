@@ -6,6 +6,14 @@ There's plenty of documentation at the above link.
 
 ## Setting up encryption for a new VirtualHost
 
+Configure the subdomain in DNS:
+
+The way we do this is to edit the [DNS zonefile at git.coop](https://git.coop/dns/solidarityeconomy/zonefiles) (that link won't work for you if you don'e have permission!). For example, the record for the subdomain `maps.solidarityeconomy.coop` looks like this:
+```
+maps				IN      A       99.99.99.99
+```
+where `99.99.99.99` is the ip address of the server which serves that subdomain (the one where apache needs to be configured, in the following steps).
+
 Define the VirtualHost in Apache:
 ```
 matt@ise-0:/etc/apache2/sites-available$ cat maps.solidarityeconomy.coop.conf 

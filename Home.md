@@ -7,3 +7,11 @@ This section provides an overview of wiki pages that are relevant to the 2018 wo
 
 - [map-app reuse guide](map-app-reuse-guide) - notes on how to reuse the map-app for different applications.
 - [Development workbook 2018](Development-workbook-2018) - A dumping ground for thoughts on the current work.
+
+## Technology in use
+
+- [OntoWiki](OntoWiki) for triple-store
+- [Ruby RDF library](Ruby-RDF.rb) for generating RDF
+- [w3id.org](w3id.org) for permanent URIs
+- [Purl.org](Purl.org) for permanent URIs
+- [LetsEncrypt](LetsEncrypt) for SSL certificates

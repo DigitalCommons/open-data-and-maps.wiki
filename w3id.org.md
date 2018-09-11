@@ -20,6 +20,7 @@ $ git remote add upstream https://github.com/perma-id/w3id.org
 ```
 and this each time we want to pull in changes from upstream:
 ```
+$ git checkout master
 $ git fetch upstream
 $ git merge upstream/master
 ```

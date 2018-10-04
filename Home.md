@@ -17,4 +17,5 @@ This section provides an overview of wiki pages that are relevant to the 2018 wo
 - [w3id.org](w3id.org) for permanent URIs
 - [Purl.org](Purl.org) for permanent URIs
 - [LetsEncrypt](LetsEncrypt) for SSL certificates
+
 See also [Technical docs folder](https://github.com/SolidarityEconomyAssociation/open-data-and-maps/tree/master/docs/Technical) in the code repository.

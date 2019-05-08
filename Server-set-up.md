@@ -1,3 +1,5 @@
+UPDATE 2018-05: This is almost certainly **OBSOLETE**
+ 
 # Server Set-up
 
 This page describes the set-up of the server used to publish LOD objects by ISE.

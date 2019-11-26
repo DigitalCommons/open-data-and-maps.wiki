@@ -26,7 +26,7 @@ git clone ... open-data-and-maps -b development
 git clone ... playground
 ```
 
-# authorisation
+## authorisation
 
 Make sure our SSH config allows us to log in, and we have the
 currently hardwired aliases for logging in as joe and admin users.
@@ -75,7 +75,7 @@ sudo tee -a <~/.ssh/authorized_keys ~joe/.ssh/authorized_keys
 sudo tee -a <~/.ssh/authorized_keys ~admin/.ssh/authorized_keys
 ```
 
-### Build map-app
+## Build map-app
 
 There should be no `build` directory yet in
 `open-data-and-maps/map-app`.  Neither should there be a
@@ -91,7 +91,7 @@ make variant=test build # packs source into builds/test dir
 
 This should create the `build` and `configuration` directories.
 
-### Include and deploy playground
+## Include and deploy playground
 
 
 
@@ -109,51 +109,57 @@ make deploy-dry-run
 ```
 
 
-Note: you can actually build newbridge map-app deploy the playground directory as specified in the playground if you build mapapp with variant=newbridge or any of the predefined ones
+Note: you can actually build newbridge map-app and deploy it to the playground directory as specified in the playground if you build map-app with `variant=newbridge` or any of the predefined ones
 
-### Building Data
-For coops-uk 2017
-First you have to put in the details in the specified ediiton file that you are using. if you go inside the editions folder you will see all the edition .mk files that you can load as an edition. these file contain the configuration and parameters for each configuration. Make sure to change the host names to the correct host names - namely - sea-0-joe and sea-0-admin (NOTE: at this point due to permissions for mkdir and overwriting files you should use sea-0-admin for both)
+## Building Data
+
+### For coops-uk 2017
+
+First you have to put in the details in the specified edition file that you are using. If you go inside the editions folder you will see all the edition `.mk` files that you can load as an edition. These file contain the configuration and parameters for each configuration. Make sure to change the host names to the correct host names - namely - `sea-0-joe` and `sea-0-admin` (NOTE: at this point due to permissions for mkdir and overwriting files you should use `sea-0-admin` for both)
 
 I have added an admin login for both Nick and myself so this does not raise any issues. Be careful with admin as all permissions are granted without the need of sudo.
 
-Then You have to standardize the files you want to upload in your database. You do this by collecting all tables and joining them into one, while doing some filtering, using the following command:
-- make -f csv.mk edition=<name of edition you want to deploy>
+Then you have to standardize the files you want to upload in your database. You do this by collecting all tables and joining them into one, while doing some filtering, using the following command:
 
-After this step you need to generate a sameas.csv file which is used later to inject predicates into your rdf files telling the objects that they are duplicates to some other objects. To do this go to the dotcoops folder and first execute
+    make -f csv.mk edition=<name of edition you want to deploy>
 
-- make -f csv.mk edition=experimental
+After this step you need to generate a `sameas.csv` file which is used later to inject predicates into your rdf files telling the objects that they are duplicates to some other objects. To do this go to the dotcoops folder and first execute
 
-After that open match-with-coops-uk.rb and at the bottom you will find a line: 
-COOPS_UK_CSV = "../../co-ops-uk/2017-06/generated-data/final/csv/uri-name-postcode.csv"
+    make -f csv.mk edition=experimental
+
+After that open `match-with-coops-uk.rb` and at the bottom you will find a line: 
+
+    COOPS_UK_CSV = "../../co-ops-uk/2017-06/generated-data/final/csv/uri-name-postcode.csv"
 
 change final to the edition you just generated, then run
 
--  ruby match-with-coops-uk.rb
+    ruby match-with-coops-uk.rb
 
-After that you should have a generated sameas.csv file in the generated-data/experimental directory in dotcoops
-
-
-After completing this you can go back to the co-ops-uk/2017-06 folder and continue on the process
+After that you should have a generated `sameas.csv` file in the `generated-data/experimental` directory in dotcoops
 
 
-!!But!! it crashes because of a 404 errror 
+After completing this you can go back to the co-ops-uk/2017-06 folder and continue the process
+
+!!But!! it crashes because of a 404 error 
+
 Currently what is happening, a file called standard is called to load a locally hosted vocabulary to generate data. The resource it is trying to get is not found (probably due to redirection or purl.org error?)
-if you go inside your editions/<edition>.mk file you can insert this parameter in your code 
-ESSGLOBAL_URI := https://w3id.solidarityeconomy.coop/essglobal/V2a/
-to say that you are using a new version, which fixies the errors 
+if you go inside your `editions/<edition>.mk` file you can insert this parameter in your code 
 
-you can try to hard code the requested url in place of the of the line that's causing the error but this leads to problems later in the triple store upload (not quite sure the error is coming from here but presumably for now)
+    ESSGLOBAL_URI := https://w3id.solidarityeconomy.coop/essglobal/V2a/
 
-if you successfully manage to build the data then you follow the instructions in the git to deoploy the current build then build the triplestore queries and deploy the data to viruoso  (https://github.com/SolidarityEconomyAssociation/open-data-and-maps/tree/development/data#generate-rdfttlhtml-files-from-standard-csv)
+to say that you are using a new version, which fixes the errors.
 
-if you manage to deploy and execute all the commands you should upload a new graph.
+You can try to hard code the requested url in place of the of the line that's causing the error but this leads to problems later in the triple store upload (not quite sure the error is coming from here but presumably for now).
 
-current problem is the new graph leads to a 404 page...
+If you successfully manage to build the data then you follow the instructions in the git to deploy the current build then build the triplestore queries and deploy the data to virtuoso (https://github.com/SolidarityEconomyAssociation/open-data-and-maps/tree/development/data#generate-rdfttlhtml-files-from-standard-csv)
+
+If you manage to deploy and execute all the commands you should upload a new graph.
+
+Current problem is the new graph leads to a 404 page...
 
 
 
-### Questions
+## Questions
 
 - why two servers? any functional difference?
 - are they used for production/dev?  how can we ensure dev doesn't clobber production?

@@ -113,17 +113,36 @@ Note: you can actually build newbridge map-app and deploy it to the playground d
 
 ## Building Data
 
+This is in the `data` subdirectory.
+
 ### For coops-uk 2017
 
-First you have to put in the details in the specified edition file that you are using. If you go inside the editions folder you will see all the edition `.mk` files that you can load as an edition. These file contain the configuration and parameters for each configuration. Make sure to change the host names to the correct host names - namely - `sea-0-joe` and `sea-0-admin` (NOTE: at this point due to permissions for mkdir and overwriting files you should use `sea-0-admin` for both)
+In your local map-apps repository:
 
-I have added an admin login for both Nick and myself so this does not raise any issues. Be careful with admin as all permissions are granted without the need of sudo.
+    cd data/co-ops-uk/2017-06
+
+First you have to put in the details in the specified edition file that you are using. If you go inside the `editions` folder you will see all the edition `.mk` files that you can load as an edition. In this case:
+
+````
+nick@mee-pok:open-data-and-maps/data/co-ops-uk/2017-06$ ls editions/
+final.mk  test2017.mk
+````
+
+These file contain the configuration and parameters for each configuration. Make sure to change the host names to the correct host names - In this case - `sea-0-joe` and `sea-0-admin` 
+
+(NOTE: at this point due to permissions for mkdir and overwriting files you should use `sea-0-admin` for both) 
+
+I have added an admin login for both Nick and myself (on `sea-0`) so this does not raise any issues. Be careful with admin as all permissions are granted without the need of sudo.
 
 Then you have to standardize the files you want to upload in your database. You do this by collecting all tables and joining them into one, while doing some filtering, using the following command:
 
     make -f csv.mk edition=<name of edition you want to deploy>
 
-After this step you need to generate a `sameas.csv` file which is used later to inject predicates into your rdf files telling the objects that they are duplicates to some other objects. To do this go to the dotcoops folder and first execute
+After this step you need to generate a `sameas.csv` file which is used later to inject predicates into your RDF files telling the objects that they are duplicates to some other objects. To do this go to the dotcoops folder
+
+    cd ../../dotcoop/domains2018-04-24/
+
+and first execute
 
     make -f csv.mk edition=experimental
 
@@ -131,14 +150,15 @@ After that open `match-with-coops-uk.rb` and at the bottom you will find a line:
 
     COOPS_UK_CSV = "../../co-ops-uk/2017-06/generated-data/final/csv/uri-name-postcode.csv"
 
-change final to the edition you just generated, then run
+change the directory name `final` to the co-ops-uk edition you just generated, then run
 
     ruby match-with-coops-uk.rb
 
 After that you should have a generated `sameas.csv` file in the `generated-data/experimental` directory in dotcoops
 
+Having completing this you can go back to the `co-ops-uk/2017-06` folder and continue the process
 
-After completing this you can go back to the co-ops-uk/2017-06 folder and continue the process
+FIXME which step?
 
 !!But!! it crashes because of a 404 error 
 

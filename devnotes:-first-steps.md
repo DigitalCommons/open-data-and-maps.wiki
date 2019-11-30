@@ -128,23 +128,27 @@ nick@mee-pok:open-data-and-maps/data/co-ops-uk/2017-06$ ls editions/
 final.mk  test2017.mk
 ````
 
-These file contain the configuration and parameters for each configuration. Make sure to change the host names to the correct host names - In this case - `sea-0-joe` and `sea-0-admin` 
+These files contain the configuration and parameters for each configuration. Make sure to change the host names to the correct host names - In this case - `sea-0-joe` and `sea-0-admin` 
 
 (NOTE: at this point due to permissions for mkdir and overwriting files you should use `sea-0-admin` for both) 
 
-I have added an admin login for both Nick and myself (on `sea-0`) so this does not raise any issues. Be careful with admin as all permissions are granted without the need of sudo.
+Dean has added an admin login for both Nick and myself (on `sea-0`) - he hopes this does not raise any issues. Be careful with admin as all permissions are granted without the need of sudo.
 
-Then you have to standardize the files you want to upload in your database. You do this by collecting all tables and joining them into one, while doing some filtering, using the following command:
+Then you have to standardize the files you want to upload in your database. You do this by collecting all tables and joining them into one, while doing some filtering, using the following command (after deleting `generated-data` if present):
 
     make -f csv.mk edition=<name of edition you want to deploy>
+
+(Note, when running the first time this will attempt to regenerate `postcode_lat_lng.json`, and in doing so will output some 404-not-found errors for unknown postcodes.)
 
 After this step you need to generate a `sameas.csv` file which is used later to inject predicates into your RDF files telling the objects that they are duplicates to some other objects. To do this go to the dotcoops folder
 
     cd ../../dotcoop/domains2018-04-24/
 
-and first execute
+and first execute (after deleting `generated-data` if present)
 
     make -f csv.mk edition=experimental
+
+(Note, again you may see 404-not-found errors for the same reason)
 
 After that open `match-with-coops-uk.rb` and at the bottom you will find a line: 
 
@@ -156,26 +160,46 @@ change the directory name `final` to the co-ops-uk edition you just generated, t
 
 After that you should have a generated `sameas.csv` file in the `generated-data/experimental` directory in dotcoops
 
-Having completing this you can go back to the `co-ops-uk/2017-06` folder and continue the process
+Having completing this you can go back to the `co-ops-uk/2017-06` folder and continue the process (i.e. [here](https://github.com/SolidarityEconomyAssociation/open-data-and-maps/tree/development/data#generate-rdfttlhtml-files-from-standard-csv) but see also similar instructions [here](https://github.com/SolidarityEconomyAssociation/open-data-and-maps/tree/development/data/co-ops-uk/2017-06#generate-rdf-and-html-from-the-csv))
 
-FIXME which step?
+    make -f ../../tools/se_open_data/makefiles/generate.mk edition=test2017
 
-!!But!! it crashes because of a 404 error 
+!!But!! it crashes because of a 404 error:
 
-Currently what is happening, a file called standard is called to load a locally hosted vocabulary to generate data. The resource it is trying to get is not found (probably due to redirection or purl.org error?)
-if you go inside your `editions/<edition>.mk` file you can insert this parameter in your code 
+```
+open_url': <http://vocabs.solidarityeconomics.org/experimental/essglobal/standard-content/organisational-structure.skos>: Not Found(404) (IOError)
+```
+
+(Note: This file can be found in a browser via a redirect, but the script seems unable to.)
+
+Currently what is happening, a script called [`standard.rb`](https://github.com/SolidarityEconomyAssociation/open-data-and-maps/tree/development/data/tools/se_open_data/lib/se_open_data/ess/standard.rb) is called to load a locally hosted vocabulary at <http://purl.org/solidarityeconomics/experimental/essglobal/standard/organisational-structure>
+ to generate data via `::RDF::Graph.load`. The resource it is trying to get is not found (probably due to redirection or purl.org error?)
+If you go inside your `editions/<edition>.mk` file you can insert this parameter in your code 
 
     ESSGLOBAL_URI := https://w3id.solidarityeconomy.coop/essglobal/V2a/
 
-to say that you are using a new version, which fixes the errors.
+to say that you are using a new version, which avoids the problem above.
 
-You can try to hard code the requested url in place of the of the line that's causing the error but this leads to problems later in the triple store upload (not quite sure the error is coming from here but presumably for now).
+You can try to hard code the requested url in place of the line that's causing the error but this leads to problems later in the triple store upload (not quite sure the error is coming from here but presumably for now).
 
-If you successfully manage to build the data then you follow the instructions in the git to deploy the current build then build the triplestore queries and deploy the data to virtuoso (https://github.com/SolidarityEconomyAssociation/open-data-and-maps/tree/development/data#generate-rdfttlhtml-files-from-standard-csv)
+If you successfully manage to build the data then you follow the instructions in the documentation to deploy the current build then build the triplestore queries and deploy the data to virtuoso (i.e. [here](https://github.com/SolidarityEconomyAssociation/open-data-and-maps/tree/development/data#deploy-the-generated-rdf-and-html-to-a-server))
+
+    grep RSYNC editions/2017.mk # check whether --delete option is present
+    make -f ../../tools/se_open_data/makefiles/deploy.mk edition=test2017 --dry-run # check what would be done
+    make -f ../../tools/se_open_data/makefiles/deploy.mk edition=test2017 # actually deploys!
+
 
 If you manage to deploy and execute all the commands you should upload a new graph.
 
 Current problem is the new graph leads to a 404 page...
+
+Populating the triplestore (virtuoso database) is done like this:
+
+    make -f ../../tools/se_open_data/makefiles/triplestore.mk edition=test2017
+
+This also uploads new data.
+
+There was a step here concerning that 404 - Joe Billings helped us fix that, which (paraphrasing Dean) modifying `sea-0-admin:/var/www/html/w3id.org/dotcooptest/.htaccess` and create a new folder for the new triplestores. This adds a perma-url needed for the site to work.
 
 
 

@@ -85,8 +85,7 @@ Choosing the variant `test`, because this is an experiment,
 
 ```
 cd open-data-and-maps/map-app
-make variant=test configure # writes version.json in configuration dir
-make variant=test build # packs source into builds/test dir
+make variant=test build # invokes configure target, then packs source into builds/test dir
 ```
 
 This should create the `build` and `configuration` directories.
@@ -101,7 +100,7 @@ cd playground/mini-website
 
 FIXME README.md is wrong, should use `make deploy-dry-run`
 
-FIXME Edit `MAP_APP_SRC_DIR := ../../open-data-and-maps/map-app/builds/newbridge/map-app` in Makefile to reference `test` instead?
+Edit `MAP_APP_SRC_DIR := ../../open-data-and-maps/map-app/builds/newbridge/map-app` in Makefile to reference `test` or whichever variant you used above.
 
 ```
 make
